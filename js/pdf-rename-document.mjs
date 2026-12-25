@@ -1,9 +1,9 @@
 import { epubMetadata } from "./epub-metadata.mjs";
-import { getDocument, GlobalWorkerOptions } from "./vendor/pdfjs/build/pdf.mjs";
+import { getDocument, GlobalWorkerOptions } from "../vendor/pdfjs/build/pdf.mjs";
 
 const byteLimit = 8 * 1024 * 1024;
 let active = 0;
-GlobalWorkerOptions.workerSrc = "./vendor/pdfjs/build/pdf.worker.mjs";
+GlobalWorkerOptions.workerSrc = chrome.runtime.getURL("vendor/pdfjs/build/pdf.worker.mjs");
 
 async function fetchDocument(url, signal, format) {
   const response = await fetch(url, { credentials: "omit", redirect: "error", signal });

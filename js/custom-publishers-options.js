@@ -219,7 +219,7 @@
         return;
       }
       const target = { tabId: Number(tabList.value) };
-      await chrome.scripting.executeScript({ target, files: ["site-page.js", "article-links.js", "article-metadata.js"] });
+      await chrome.scripting.executeScript({ target, files: ["js/site-page.js", "js/article-links.js", "js/article-metadata.js"] });
       const [probe] = await chrome.scripting.executeScript({
         target, args: [origin, { ...rule, enabled: true }],
         func: (origin, rule) => {

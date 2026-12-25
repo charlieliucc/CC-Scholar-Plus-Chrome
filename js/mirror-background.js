@@ -5,14 +5,14 @@ globalThis.CCMirrorBackground = (() => {
   const id = "academic-mirror-sites";
   const wosRecordsId = "academic-mirror-wos-records";
   const js = [
-    "site-page.js", "search-history.js", "mirror-page.js", "database-history.js", "scholar-history.js", "journal-preferences.js",
-    "article-links.js", "content.js", "jcr-data.js", "cnki-core.js", "journal-sources.js", "journal-labels.js",
+    "js/site-page.js", "js/search-history.js", "js/mirror-page.js", "js/database-history.js", "js/scholar-history.js", "js/journal-preferences.js",
+    "js/article-links.js", "js/content.js", "js/jcr-data.js", "js/cnki-core.js", "js/journal-sources.js", "js/journal-labels.js",
   ];
-  const css = ["journal-labels.css", "content.css"];
+  const css = ["css/journal-labels.css", "css/content.css"];
   const popupPage = chrome.runtime.getURL("popup.html");
   const optionsPage = chrome.runtime.getURL("setting.html");
   const builtInMatches = chrome.runtime.getManifest().content_scripts
-    .filter(script => script.js?.includes("journal-labels.js")).flatMap(script => script.matches);
+    .filter(script => script.js?.includes("js/journal-labels.js")).flatMap(script => script.matches);
   const probes = new Set();
   let queue = Promise.resolve();
 
@@ -47,7 +47,7 @@ globalThis.CCMirrorBackground = (() => {
       .map(pattern => pattern.slice(0, -1) + "wos/*"))].sort();
     await reconcileScript({ id, matches, excludeMatches: builtInMatches, js, css, runAt: "document_idle", world: "ISOLATED" });
     await reconcileScript({ id: wosRecordsId, matches: wosMatches, excludeMatches: builtInMatches,
-      js: ["records.js"], runAt: "document_start", world: "MAIN" });
+      js: ["js/records.js"], runAt: "document_start", world: "MAIN" });
   }
 
   function enqueue(operation) {
@@ -117,7 +117,7 @@ globalThis.CCMirrorBackground = (() => {
       const config = await discoverySettings(url);
       if (!config) return;
       const target = { tabId: tab.id };
-      await chrome.scripting.executeScript({ target, files: ["site-page.js", "search-history.js"] });
+      await chrome.scripting.executeScript({ target, files: ["js/site-page.js", "js/search-history.js"] });
       const [page] = await chrome.scripting.executeScript({
         target,
         func: async (expected, mirror, publisher) => {

@@ -1,7 +1,7 @@
 // Usage: node scripts/build-pubmed-journals.mjs /path/to/J_Medline.txt
 // Source: https://ftp.ncbi.nlm.nih.gov/pubmed/J_Medline.txt
 import { readFile, writeFile } from "node:fs/promises";
-import "../jcr-data.js";
+import "../js/jcr-data.js";
 
 const input = process.argv[2];
 if (!input) throw new Error("Provide the path to J_Medline.txt");

@@ -30,7 +30,7 @@
     }
   ],
   "background": {
-    "service_worker": "history-store.js"
+    "service_worker": "js/history-store.js"
   },
   "omnibox": {
     "keyword": "s"
@@ -53,7 +53,7 @@
   "content_scripts": [
     {
       "matches": ["http://*/*", "https://*/*"],
-      "js": ["pdf-reader-model.js", "pdf-reader-inline.js"],
+      "js": ["js/pdf-reader-model.js", "js/pdf-reader-inline.js"],
       "all_frames": true,
       "run_at": "document_start"
     },
@@ -63,7 +63,7 @@
         "https://webofscience.clarivate.cn/wos/*"
       ],
       "js": [
-        "records.js"
+        "js/records.js"
       ],
       "world": "MAIN",
       "run_at": "document_start"
@@ -74,18 +74,18 @@
         "https://webofscience.clarivate.cn/wos/*"
       ],
       "js": [
-        "jcr-data.js",
-        "search-history.js",
-        "site-page.js",
-        "journal-preferences.js",
-        "journal-sources.js",
-        "journal-labels.js",
-        "article-links.js",
-        "content.js"
+        "js/jcr-data.js",
+        "js/search-history.js",
+        "js/site-page.js",
+        "js/journal-preferences.js",
+        "js/journal-sources.js",
+        "js/journal-labels.js",
+        "js/article-links.js",
+        "js/content.js"
       ],
       "css": [
-        "content.css",
-        "journal-labels.css"
+        "css/content.css",
+        "css/journal-labels.css"
       ],
       "run_at": "document_start"
     },
@@ -94,7 +94,7 @@
         "https://*.webofscience.com/wos/woscc/advanced-search*",
         "https://webofscience.clarivate.cn/wos/woscc/advanced-search*"
       ],
-      "js": ["article-wos-page.js"],
+      "js": ["js/article-wos-page.js"],
       "run_at": "document_idle"
     },
     {
@@ -122,17 +122,17 @@
         "https://www.jstor.org/stable/*"
       ],
       "js": [
-        "jcr-data.js",
-        "cnki-core.js",
-        "search-history.js",
-        "site-page.js",
-        "journal-preferences.js",
-        "journal-sources.js",
-        "journal-labels.js",
-        "scholar-history.js"
+        "js/jcr-data.js",
+        "js/cnki-core.js",
+        "js/search-history.js",
+        "js/site-page.js",
+        "js/journal-preferences.js",
+        "js/journal-sources.js",
+        "js/journal-labels.js",
+        "js/scholar-history.js"
       ],
       "css": [
-        "journal-labels.css"
+        "css/journal-labels.css"
       ],
       "run_at": "document_idle"
     },
@@ -164,15 +164,15 @@
         "https://*.sciencedirect.com/*"
       ],
       "js": [
-        "jcr-data.js",
-        "site-page.js",
-        "journal-preferences.js",
-        "springer-references.js",
-        "journal-sources.js",
-        "journal-labels.js"
+        "js/jcr-data.js",
+        "js/site-page.js",
+        "js/journal-preferences.js",
+        "js/springer-references.js",
+        "js/journal-sources.js",
+        "js/journal-labels.js"
       ],
       "css": [
-        "journal-labels.css"
+        "css/journal-labels.css"
       ],
       "run_at": "document_idle"
     },
@@ -181,7 +181,7 @@
         "https://*.tandfonline.com/doi/*"
       ],
       "js": [
-        "tandf-references.js"
+        "js/tandf-references.js"
       ],
       "run_at": "document_idle"
     },
@@ -191,14 +191,14 @@
         "https://www.emerald.com/*"
       ],
       "js": [
-        "site-page.js",
-        "jcr-data.js",
-        "journal-preferences.js",
-        "journal-sources.js",
-        "journal-labels.js"
+        "js/site-page.js",
+        "js/jcr-data.js",
+        "js/journal-preferences.js",
+        "js/journal-sources.js",
+        "js/journal-labels.js"
       ],
       "css": [
-        "journal-labels.css"
+        "css/journal-labels.css"
       ],
       "run_at": "document_idle"
     },
@@ -208,16 +208,16 @@
         "http://*/*"
       ],
       "js": [
-        "site-page.js",
-        "article-links.js",
-        "doi-text-links.js",
-        "publisher-sci-hub.js",
-        "article-metadata.js",
-        "pdf-rename-model.js",
-        "pdf-rename-page.js"
+        "js/site-page.js",
+        "js/article-links.js",
+        "js/doi-text-links.js",
+        "js/publisher-sci-hub.js",
+        "js/article-metadata.js",
+        "js/pdf-rename-model.js",
+        "js/pdf-rename-page.js"
       ],
       "css": [
-        "publisher-sci-hub.css"
+        "css/publisher-sci-hub.css"
       ],
       "run_at": "document_idle"
     },
@@ -226,7 +226,7 @@
         "https://webofscience.clarivate.cn/wos/woscc/advanced-search*"
       ],
       "js": [
-        "wos-quick-search.js"
+        "js/wos-quick-search.js"
       ],
       "run_at": "document_idle"
     },
@@ -235,7 +235,7 @@
         "https://scholar.google.com/scholar_labs/search*"
       ],
       "js": [
-        "scholar-labs-quick-search.js"
+        "js/scholar-labs-quick-search.js"
       ],
       "run_at": "document_idle"
     },
@@ -257,8 +257,8 @@
         "https://*.connectedpapers.com/*"
       ],
       "js": [
-        "search-history.js",
-        "database-history.js"
+        "js/search-history.js",
+        "js/database-history.js"
       ],
       "run_at": "document_idle"
     },
@@ -291,8 +291,8 @@
         "https://*.cell.com/action/doSearch*"
       ],
       "js": [
-        "search-history.js",
-        "database-history.js"
+        "js/search-history.js",
+        "js/database-history.js"
       ],
       "run_at": "document_end"
     }

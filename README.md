@@ -2,6 +2,23 @@
 
 CC 学术助手是一款 Chrome Manifest V3 扩展，支持划词检索、论文信息查询、PDF 阅读与引文跳转、待读列表、划线摘录和网页快照。
 
+## 支持网站
+
+下表列出插件内置适配的网站。不同网站支持的功能有所区别，部分适配仅在检索结果页、论文详情页或期刊页生效。
+
+| 类别 | 网站 |
+| --- | --- |
+| 学术搜索与文献发现 | Google Scholar（谷歌学术）、Scholar Labs、Semantic Scholar、Connected Papers |
+| 综合数据库与索引 | 中国知网（CNKI）、Web of Science（国际站及中国站）、Scopus、EBSCOhost、ProQuest、JSTOR |
+| 医学、计算机与工程 | PubMed、DBLP、IEEE Xplore |
+| 出版平台与学协会 | ScienceDirect、SpringerLink、Wiley Online Library、Taylor & Francis Online、SAGE Journals（含 sage.cnpereading.com）、Oxford Academic、Cambridge Core、Emerald Insight、De Gruyter、De Gruyter Brill |
+| 期刊与开放获取平台 | Nature、Science、Cell Press、PLOS、Frontiers、MDPI |
+| 化学与物理出版平台 | ACS Publications、Royal Society of Chemistry（RSC）、IOPscience、AIP Publishing、APS Journals |
+
+- **快捷检索** — 在 Chrome 地址栏输入 `s` 并按 Tab，再输入 `sc climate change` 可检索谷歌学术。也可使用 `sl` 调用 Scholar Labs、`wos` 检索 Web of Science 核心合集，或用 `doi` 打开 DOI 链接。
+- **期刊标注** — 导入期刊数据后，插件会在适配页面上尝试匹配刊名或 ISSN。未匹配到的期刊不会显示对应分区。
+- **其他网站** — 可在设置中添加自定义出版商或配置镜像站点。实际效果取决于页面结构和浏览器授予的访问权限。
+
 ## 安装
 
 1. 在 GitHub 点击 **Code → Download ZIP**，解压到固定目录。

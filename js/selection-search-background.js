@@ -16,9 +16,9 @@
     }
     const script = {
       id, matches: permission.origins, runAt: "document_idle",
-      js: ["jcr-data.js", "cnki-core.js", "selection-search-settings.js", "excerpt-model.js",
-        "excerpt-anchor.js", "excerpt-page.js", "selection-search.js"],
-      css: ["excerpt-page.css"],
+      js: ["js/jcr-data.js", "js/cnki-core.js", "js/selection-search-settings.js", "js/excerpt-model.js",
+        "js/excerpt-anchor.js", "js/excerpt-page.js", "js/selection-search.js"],
+      css: ["css/excerpt-page.css"],
     };
     if (!registered) await chrome.scripting.registerContentScripts([script]);
     else if (JSON.stringify(registered.js) !== JSON.stringify(script.js)

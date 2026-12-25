@@ -1,7 +1,7 @@
 "use strict";
 
 globalThis.CCArticleTab = (() => {
-  const files = ["site-page.js", "article-links.js", "article-metrics.js", "article-metadata.js"];
+  const files = ["js/site-page.js", "js/article-links.js", "js/article-metrics.js", "js/article-metadata.js"];
 
   async function probe(tabId, expectedUrl, selected = "") {
     await chrome.scripting.executeScript({ target: { tabId }, files });
