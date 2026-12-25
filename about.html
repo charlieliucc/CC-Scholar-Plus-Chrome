@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于 · CC 学术助手</title>
+  <link rel="stylesheet" href="extension.css">
+  <link rel="stylesheet" href="setting.css">
+  <script defer src="site-page.js"></script>
+  <script defer src="search-history.js"></script>
+  <script defer src="about.js"></script>
+</head>
+<body>
+  <main class="settings-page">
+    <header class="page-header">
+      <h1>关于</h1>
+      <a class="utility" href="setting.html">设置</a>
+    </header>
+    <section class="settings-card about-card" aria-labelledby="product">
+      <img class="brand-mark" src="icons/icon-128.png" alt="" width="128" height="128">
+      <div>
+        <h2 id="product">CC 学术助手</h2>
+        <p class="brand-subtitle" lang="en">CC Scholar Plus</p>
+      </div>
+      <p id="version"></p>
+      <p>更新日期：<time datetime="2026-12-19">2026-12-19</time></p>
+      <p>检索记录和导入的期刊数据均保存在当前浏览器中。</p>
+      <p>PubMed 刊名对照表由美国国家医学图书馆提供。<br>Courtesy of the U.S. National Library of Medicine.<br><a href="https://www.nlm.nih.gov/bsd/serfile_addedinfo.html" target="_blank" rel="noopener noreferrer">查看 NLM 最新数据</a> · 本机快照 2026-11-28</p>
+    </section>
+    <section class="settings-card about-developer" aria-labelledby="developer">
+      <h2 id="developer">开发者@Charlieliucc</h2>
+      <p>GitHub</p>
+      <a href="https://github.com/charlieliucc/" target="_blank" rel="noopener noreferrer">github.com/charlieliucc</a>
+    </section>
+    <section class="settings-card about-sites" aria-labelledby="supported-sites">
+      <h2 id="supported-sites">支持网站</h2>
+      <p>功能适用范围因网站和页面类型而异。<a href="setting.html#publishers">查看各网站的期刊标注和搜索历史支持情况</a></p>
+
+      <h3 id="search-sites-heading">学术检索与数据库</h3>
+      <ul id="search-sites" aria-labelledby="search-sites-heading"></ul>
+
+      <h3 id="publisher-sites-heading">出版平台与期刊</h3>
+      <ul id="publisher-sites" aria-labelledby="publisher-sites-heading"></ul>
+
+      <h3>文章快捷入口</h3>
+      <p>可在网页上识别纯文本 DOI，并为识别到的文章添加 Sci-Hub 入口。<a href="setting.html#article-links">设置文章快捷入口</a></p>
+    </section>
+    <details class="settings-card about-credits">
+      <summary>开源版权声明</summary>
+      <div class="about-credits-body">
+        <p class="credits-intro">The project is built on and with the aid of the following open source projects. Credits are given to these projects.</p>
+
+        <h3 class="credits-group">Open Source Software Licensed under the MIT License:</h3>
+        <ol class="credits-list">
+          <li>
+            <p class="credits-title"><a href="https://github.com/naivenaive/EasyPubMed" target="_blank" rel="noopener noreferrer">EasyPubMed</a></p>
+            <p>Copyright (c) 2020 naivenaive</p>
+          </li>
+          <li>
+            <p class="credits-title"><a href="https://github.com/okik4zuya/arti-scipeek" target="_blank" rel="noopener noreferrer">ARTi SciPeek</a></p>
+            <p>Copyright (c) 2026 okik4zuya</p>
+          </li>
+          <li>
+            <p class="credits-title"><a href="https://github.com/fomodj/cnki-core-journal-extension" target="_blank" rel="noopener noreferrer">知网核心期刊多库标注</a></p>
+            <p>Copyright (c) 2026 fomodj</p>
+          </li>
+          <li>
+            <p class="credits-title"><a href="https://github.com/zay002/OnlyCCFA" target="_blank" rel="noopener noreferrer">OnlyCCFA</a></p>
+            <p>Copyright (c) 2026 Zhaoyang LI</p>
+            <p>含上游来源声明 Copyright (c) 2019-2023 WenyanLiu (CCFrank4dblp)、mra42、FlyingFog</p>
+          </li>
+        </ol>
+
+        <details class="credits-details">
+          <summary>Terms of the MIT License</summary>
+          <p class="credits-license">Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+          <p class="credits-license">The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+          <p class="credits-license">THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+          <p class="credits-license">各组件许可证全文：<a href="licenses/EASYPUBMED-MIT.txt" target="_blank" rel="noopener noreferrer">EasyPubMed</a> · <a href="licenses/ARTI-SCIPEEK-MIT.txt" target="_blank" rel="noopener noreferrer">ARTi SciPeek</a> · <a href="licenses/CNKI-CORE-JOURNAL-MIT.txt" target="_blank" rel="noopener noreferrer">知网核心期刊多库标注</a> · <a href="licenses/ONLYCCFA-MIT.txt" target="_blank" rel="noopener noreferrer">OnlyCCFA</a></p>
+        </details>
+
+        <h3 class="credits-group">Open Source Software Licensed under the Apache License 2.0:</h3>
+        <ol class="credits-list">
+          <li>
+            <p class="credits-title"><a href="https://docs.sheetjs.com/docs/getting-started/installation/standalone/" target="_blank" rel="noopener noreferrer">SheetJS CE 0.20.3</a></p>
+            <p>Copyright (C) 2012-present SheetJS LLC</p>
+          </li>
+        </ol>
+        <p class="credits-license">许可证全文：<a href="vendor/SHEETJS-LICENSE.txt" target="_blank" rel="noopener noreferrer">Apache License 2.0</a></p>
+
+        <p class="about-credits-note">以上作品的著作权归各自作者所有，本扩展按相应许可证的条款使用或参考其代码。期刊数据的权利归各目录发布方所有。</p>
+      </div>
+    </details>
+  </main>
+</body>
+</html>

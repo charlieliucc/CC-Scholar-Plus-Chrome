@@ -1,0 +1,797 @@
+<!doctype html>
+<html class="settings-document" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设置 · CC 学术助手</title>
+  <link rel="stylesheet" href="extension.css">
+  <link rel="stylesheet" href="setting.css">
+  <script defer src="settings-navigation.js"></script>
+  <script defer src="search-history.js"></script>
+  <script defer src="site-page.js"></script>
+  <script defer src="publisher-launch.js"></script>
+  <script defer src="journal-preferences.js"></script>
+  <script defer src="article-links.js"></script>
+  <script defer src="web-snapshot-store.js"></script>
+  <script defer src="jcr-data.js"></script>
+  <script defer src="discovery-options.js"></script>
+  <script defer src="settings.js"></script>
+  <script defer src="quick-search.js"></script>
+  <script defer src="quick-search-options.js"></script>
+  <script defer src="selection-search-settings.js"></script>
+  <script defer src="selection-search-options.js"></script>
+  <script defer src="vendor/xlsx.mini.min.js"></script>
+  <script defer src="cnki-core.js"></script>
+  <script defer src="jcr-import.js"></script>
+  <script defer src="custom-import.js"></script>
+  <script defer src="cnki-core-import.js"></script>
+  <script defer src="journal-period.js"></script>
+  <script defer src="journal-directory-view.js"></script>
+  <script defer src="journal-edit.js"></script>
+  <script defer src="journal-link-import.js"></script>
+  <script defer src="journal-directory-options.js"></script>
+  <script defer src="jif-options.js"></script>
+  <script defer src="custom-publishers-options.js"></script>
+  <script defer src="site-mirror-options.js"></script>
+  <script defer src="reading-store.js"></script>
+  <script defer src="excerpt-model.js"></script>
+  <script defer src="pdf-reader-model.js"></script>
+  <script defer src="pdf-reader-options.js"></script>
+  <script defer src="pdf-rename-model.js"></script>
+  <script defer src="pdf-rename-options.js"></script>
+  <script defer src="excerpt-store.js"></script>
+  <script defer src="settings-backup.js"></script>
+  <script defer src="journal-package-download.js"></script>
+  <script defer src="settings-backup-options.js"></script>
+  <script defer src="history-cleanup-options.js"></script>
+</head>
+<body>
+  <main class="settings-page">
+    <header class="page-header">
+      <div>
+        <p class="product-name">CC 学术助手</p>
+        <h1>设置</h1>
+      </div>
+      <a class="utility" href="about.html">关于</a>
+    </header>
+
+    <div class="settings-layout">
+      <div class="settings-sidebar">
+        <button class="settings-nav-trigger" type="button" popovertarget="settings-nav">期刊数据</button>
+        <nav class="settings-nav" id="settings-nav" aria-label="设置导航">
+          <a href="#journals" aria-current="location">期刊数据</a>
+          <a href="#publishers">支持网站</a>
+          <a href="#article-links">文章快捷入口</a>
+          <a href="#quick-search">地址栏快搜</a>
+          <a href="#selection-search">划词搜索</a>
+          <a href="#pdf-reader">PDF 阅读与下载</a>
+          <a href="#history-cleanup">搜索历史</a>
+          <a href="#experiments">实验室功能</a>
+          <a href="#backup">数据管理</a>
+        </nav>
+      </div>
+      <div class="settings-content">
+        <section class="settings-group" id="journals" aria-labelledby="journals-heading" tabindex="-1">
+          <div class="settings-heading">
+            <div class="journal-headings">
+              <h2 id="journals-heading">期刊数据</h2>
+              <h3 class="settings-subtitle" id="journal-partitions-heading">期刊分区</h3>
+            </div>
+            <a class="utility" id="journal-management-link" href="#journal-transfer">导入与导出</a>
+          </div>
+          <ul class="directory-list settings-card" id="directory-list" aria-labelledby="journal-partitions-heading"></ul>
+
+          <h3 class="settings-subtitle settings-subsection-heading">检索结果增强</h3>
+          <div class="settings-card" id="cc-discovery">
+            <label>标题、摘要关键词高亮<input type="checkbox" class="switch" role="switch" id="ccKeywordsOn" disabled></label>
+            <p class="field-hint">每行一个词或短语，也可用逗号分隔。忽略英文大小写。</p>
+            <div class="keyword-editor"><textarea spellcheck="false" id="ccKeywords" aria-label="高亮关键词" rows="3" maxlength="4000" placeholder="teacher agency&#10;教师能动性" disabled></textarea></div>
+            <button type="button" class="utility" id="ccSaveTerms">保存关键词</button><output aria-live="polite"></output>
+            <label>来源未识别时允许手动纠错<input type="checkbox" class="switch" role="switch" id="ccCorrectionsOn" disabled></label>
+            <p class="field-hint">在 Google 学术点击「? 来源未识别」填写完整刊名，仅应用于对应论文。</p>
+            <section id="ccCorrectionsList" aria-label="已纠正来源"></section>
+          </div>
+
+          <h3 class="settings-subtitle settings-subsection-heading" id="jif" tabindex="-1">期刊影响因子</h3>
+          <ul class="directory-list settings-card jif-directory" aria-labelledby="jif">
+            <li class="directory-row">
+              <div>
+                <h4>期刊影响因子（JIF）</h4>
+                <p id="jif-summary">正在读取…</p>
+              </div>
+              <div class="directory-row-actions" id="jif-actions">
+                <select id="jif-year" aria-label="JIF 数据年份" hidden></select>
+                <button class="secondary" id="jif-view" type="button" aria-label="查看 JIF 列表" disabled>查看列表</button>
+              </div>
+            </li>
+          </ul>
+          <p class="import-status" id="directory-status" role="status"></p>
+
+          <p class="import-status error" id="journal-label-types-status" role="status"></p>
+        </section>
+
+        <section class="settings-group" id="publishers" aria-labelledby="publishers-heading" tabindex="-1">
+          <div class="settings-heading" id="search-history">
+            <h2 id="publishers-heading">支持网站</h2>
+            <button class="secondary settings-add-action" id="site-mirror-add" type="button" disabled>添加镜像</button>
+            <p class="settings-description" id="supported-sites-help">按网站设置期刊数据显示和搜索历史自动保存。关闭自动保存后仍可手动保存检索。</p>
+          </div>
+          <div class="settings-card history-options supported-sites-card" id="supported-site-options" role="group" aria-labelledby="publishers-heading" aria-describedby="supported-sites-help">
+            <details class="history-source-group" open>
+              <summary>
+                <span>主要检索平台</span>
+                <span class="history-source-count" id="supported-primary-count"></span>
+              </summary>
+              <div class="supported-site-options" id="supported-primary-options"></div>
+            </details>
+            <details class="history-source-group">
+              <summary>
+                <span>其他学术平台</span>
+                <span class="history-source-count" id="supported-database-count"></span>
+              </summary>
+              <div class="supported-site-options" id="supported-database-options"></div>
+            </details>
+            <details class="history-source-group">
+              <summary>
+                <span>出版商网站</span>
+                <span class="history-source-count" id="supported-publisher-count"></span>
+              </summary>
+              <div class="supported-site-options" id="supported-publisher-options"></div>
+            </details>
+            <details class="history-source-group" id="site-mirrors">
+              <summary>
+                <span>网站镜像</span>
+                <span class="history-source-count" id="site-mirror-count"></span>
+              </summary>
+              <div class="supported-site-options site-mirror-options">
+                <label class="history-option">
+                  <span>自动识别镜像</span>
+                  <input class="switch" id="site-mirror-auto" type="checkbox" role="switch" disabled>
+                </label>
+                <ul id="site-mirror-list" aria-label="网站镜像"></ul>
+                <p id="site-mirror-status" class="field-hint error" role="status"></p>
+              </div>
+            </details>
+            <details class="history-source-group" id="custom-publisher-group">
+              <summary>
+                <span>自定义网站规则</span>
+                <span class="history-source-count" id="custom-publisher-count"></span>
+              </summary>
+              <div class="supported-site-options">
+                <div class="custom-publisher-toolbar">
+                  <label class="history-option publisher-discovery-option">
+                    <span>自动添加期刊网站</span>
+                    <input class="switch" id="publisher-discovery" type="checkbox" role="switch" disabled>
+                  </label>
+                  <input type="file" id="publisher-file" accept=".json,application/json" hidden>
+                  <button class="text-button" id="publisher-import" type="button" disabled>导入 JSON</button>
+                  <button class="secondary settings-add-action" id="publisher-add" type="button" disabled>手动添加</button>
+                </div>
+                <p id="publishers-empty" hidden>尚未添加网站</p>
+                <ul id="publishers-list" aria-label="自定义出版商"></ul>
+              </div>
+            </details>
+          </div>
+          <div class="publisher-feedback">
+            <p id="publishers-status" role="status"></p>
+            <button class="text-button" type="button" id="publisher-undo" hidden>撤销</button>
+          </div>
+          <p id="settings-status" class="import-status error" role="status"></p>
+        </section>
+
+        <section class="settings-group" id="article-links" aria-labelledby="article-links-heading" tabindex="-1">
+          <div class="settings-heading">
+            <h2 id="article-links-heading">文章快捷入口</h2>
+          </div>
+          <div class="settings-card history-options">
+            <label class="history-option">
+              <span>
+                <span id="article-doi-label">DOI 快捷入口</span>
+                <span class="settings-description" id="article-doi-help">将纯文本 DOI 转为新标签页链接。</span>
+              </span>
+              <input class="switch" id="article-doi-enabled" type="checkbox" role="switch" aria-labelledby="article-doi-label" aria-describedby="article-doi-help" disabled>
+            </label>
+            <label class="history-option">
+              <span>Sci-Hub 快捷入口</span>
+              <input class="switch" id="article-sci-hub-enabled" type="checkbox" role="switch" disabled>
+            </label>
+            <form class="history-option article-mirror-option" id="article-sci-hub-mirror-form" novalidate>
+              <div class="form-field">
+                <label for="article-sci-hub-mirror-choice">Sci-Hub 镜像地址</label>
+                <select id="article-sci-hub-mirror-choice" disabled>
+                  <option value="custom">自定义</option>
+                </select>
+                <div class="form-field article-mirror-custom" id="article-sci-hub-custom-mirror" hidden>
+                  <label for="article-sci-hub-mirror">自定义镜像地址</label>
+                  <input id="article-sci-hub-mirror" type="url" maxlength="2048" spellcheck="false" autocomplete="off" placeholder="https://mirror.example/" aria-errormessage="article-links-status" disabled>
+                </div>
+              </div>
+              <button class="secondary" type="submit" disabled>保存</button>
+            </form>
+          </div>
+          <p class="import-status error" id="article-links-status" role="status"></p>
+        </section>
+
+        <section class="settings-group" id="quick-search" aria-labelledby="quick-search-heading" tabindex="-1">
+          <div class="settings-heading">
+            <h2 id="quick-search-heading">地址栏快搜</h2>
+            <button class="secondary settings-add-action" type="button" id="quick-search-add" disabled>添加指令</button>
+            <p class="settings-description">在地址栏输入 <kbd>s</kbd> 并按 Tab，再输入指令和关键词。WoS 核心合集支持粘贴完整检索式。未匹配指令时，使用浏览器的默认搜索引擎。</p>
+          </div>
+          <ul class="settings-card quick-search-list" id="quick-search-list" aria-label="快搜指令"></ul>
+          <p class="import-status" id="quick-search-status" role="status"></p>
+        </section>
+
+        <section class="settings-group" id="selection-search" aria-labelledby="selection-search-heading" tabindex="-1">
+          <div class="settings-heading">
+            <h2 id="selection-search-heading">划词搜索</h2>
+            <p class="settings-description">选中文字后，可复制、摘录、查询本机期刊目录或快速搜索。</p>
+          </div>
+          <div class="settings-card history-options">
+            <label class="history-option">
+              <span>显示划词搜索菜单</span>
+              <input class="switch" id="selection-search-enabled" type="checkbox" role="switch" disabled>
+            </label>
+          </div>
+          <div class="settings-heading settings-subsection-heading">
+            <h3 class="settings-subtitle" id="selection-search-items-heading">菜单项目</h3>
+            <button class="secondary settings-add-action" type="button" id="selection-search-add" disabled>添加项目</button>
+          </div>
+          <ul class="settings-card" id="selection-search-items" aria-labelledby="selection-search-items-heading"></ul>
+          <p class="import-status" id="selection-search-status" role="status"></p>
+        </section>
+        <section class="settings-group" id="pdf-reader" aria-labelledby="pdf-reader-heading" tabindex="-1">
+          <div class="settings-heading">
+            <h2 id="pdf-reader-heading">PDF 阅读与下载</h2>
+            <a class="utility" href="vendor/pdfjs/web/viewer.html" target="_blank" rel="noopener">打开本地 PDF ↗</a>
+          </div>
+          <div class="settings-card history-options">
+            <label class="history-option">
+              <span>
+                <span>用 CC 学术阅读器自动打开在线 PDF</span>
+                <span class="field-hint">打开在线 PDF 后，选中文字即可摘录。</span>
+              </span>
+              <input class="switch" id="pdf-auto-open" type="checkbox" role="switch" disabled>
+            </label>
+          </div>
+          <p class="field-hint">在浏览器的扩展详情中开启「允许访问文件网址」后，拖入浏览器的本地 PDF 会自动用 CC 学术阅读器打开。</p>
+          <p class="import-status" id="pdf-reader-settings-status" role="status"></p>
+          <div class="settings-card history-options" id="pdf-rename-card">
+            <label class="history-option">
+              <span>
+                <span>自动重命名下载的 PDF、CAJ 和 EPUB</span>
+                <span class="settings-description">下载前按以下格式生成文件名，保存时仍可修改。图书没有作者时使用编者。</span>
+              </span>
+              <input class="switch" id="pdf-rename-enabled" type="checkbox" role="switch" disabled>
+            </label>
+            <label class="history-option">
+              <span>显示 PDF 和 CAJ 下载状态<span class="settings-description">下载链接在新标签页打开时，显示当前处理步骤。</span></span>
+              <input class="switch" id="rename-show" type="checkbox" role="switch" disabled>
+            </label>
+            <form id="pdf-rename-form">
+              <label class="form-field">
+                <span>文件名模板</span>
+                <input id="pdf-rename-template" type="text" maxlength="200" spellcheck="false" aria-describedby="pdf-rename-fields" required>
+              </label>
+              <span class="field-hint" id="pdf-rename-fields">可用字段 {apaAuthors}（APA 作者）、{authors}（全部作者）、{firstAuthor}（首位作者）、{year}（年份）、{title}（标题）、{journal}（期刊）、{doi}（DOI）</span>
+              <label class="form-field">
+                <span>标题最大字符数</span>
+                <input id="pdf-rename-title-limit" type="number" min="10" max="200" required>
+              </label>
+              <div class="form-field">
+                <span>文件名预览</span>
+                <output id="pdf-rename-preview" for="pdf-rename-template pdf-rename-title-limit"></output>
+              </div>
+              <button class="secondary" type="submit" disabled>保存格式</button>
+            </form>
+          </div>
+          <p class="import-status" id="pdf-rename-status" role="status"></p>
+        </section>
+        <section class="settings-group" id="history-cleanup" aria-labelledby="history-cleanup-heading" tabindex="-1">
+          <div class="settings-heading">
+            <h2 id="history-cleanup-heading">搜索历史</h2>
+          </div>
+          <div class="settings-card history-options">
+            <label class="history-option snapshot-option">
+              <span>
+                <span id="web-snapshots-label">自动保存网页快照</span>
+                <span class="settings-description" id="web-snapshots-help">保存检索记录时，一并归档结果页。手动快照可从扩展菜单保存。</span>
+              </span>
+              <input class="switch" id="web-snapshots-enabled" type="checkbox" role="switch" aria-labelledby="web-snapshots-label" aria-describedby="web-snapshots-help" disabled>
+            </label>
+            <div class="history-option snapshot-option">
+              <div>
+                <label for="history-retention">自动清理</label>
+                <p class="settings-description" id="history-retention-help">每天及浏览器启动时清理过期记录及关联网页快照。已收藏的记录会保留。</p>
+              </div>
+              <div class="form-field">
+                <select id="history-retention" aria-describedby="history-retention-help" disabled>
+                  <option value="0">关闭</option>
+                </select>
+              </div>
+            </div>
+            <div class="history-option snapshot-option">
+              <span class="history-cleanup-label">手动清理</span>
+              <button class="secondary" type="button" id="history-cleanup-open">清理…</button>
+            </div>
+          </div>
+          <p class="import-status error" id="web-snapshots-status" role="status"></p>
+          <p class="import-status" id="history-cleanup-result" role="status"></p>
+        </section>
+        <section class="settings-group" id="experiments" aria-labelledby="experiments-heading" tabindex="-1">
+          <div class="settings-heading">
+            <h2 id="experiments-heading">实验室功能</h2>
+          </div>
+          <div class="settings-card history-options">
+            <div class="history-option snapshot-option">
+              <div>
+                <label for="scholar-labs-mode">Scholar Labs 提交方式</label>
+                <p class="settings-description" id="scholar-labs-mode-help"></p>
+              </div>
+              <div class="form-field">
+                <select id="scholar-labs-mode" aria-describedby="scholar-labs-mode-help" disabled>
+                  <option value="background">后台创建会话</option>
+                  <option value="page">网页提交</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <p class="import-status error" id="scholar-labs-mode-status" role="status"></p>
+        </section>
+        <section class="settings-group" id="backup" aria-labelledby="backup-heading" tabindex="-1">
+          <div class="settings-heading">
+            <h2 id="backup-heading">数据管理</h2>
+          </div>
+
+          <h3 class="settings-subtitle settings-subsection-heading" id="journal-transfer" tabindex="-1">期刊数据导入与导出</h3>
+          <div class="settings-card backup-card">
+            <p class="settings-description">期刊数据包（JSON）包含期刊分区、期刊目录和各年份的影响因子。</p>
+            <div class="backup-actions">
+              <button type="button" id="backup-journals-import">批量导入</button>
+              <button class="secondary" type="button" id="backup-journals-export">批量导出</button>
+            </div>
+          </div>
+          <p class="import-status" id="journal-package-status" role="status"></p>
+
+          <h4 class="settings-subtitle settings-subsection-heading" id="individual-journal-import-heading">按目录导入或更新</h4>
+          <ul class="directory-list settings-card" id="directory-management-list" aria-labelledby="individual-journal-import-heading">
+            <li class="directory-row">
+              <h5>期刊影响因子（JIF）</h5>
+              <div class="directory-row-actions">
+                <button class="secondary" id="jif-import" type="button" aria-label="导入或手动添加期刊影响因子" disabled>导入…</button>
+              </div>
+            </li>
+            <li class="directory-add">
+              <button class="secondary" id="directory-add-custom" type="button" disabled>添加自定义期刊</button>
+            </li>
+          </ul>
+          <p class="import-status" id="directory-management-status" role="status"></p>
+          <p class="import-status" id="jif-status" role="status"></p>
+
+          <h3 class="settings-subtitle settings-subsection-heading" id="backup-restore-heading">备份与恢复</h3>
+          <div class="settings-card backup-card" role="group" aria-labelledby="backup-restore-heading">
+            <p class="settings-description">JSON 备份包含扩展设置、期刊目录、搜索历史、稍后阅读和摘录。网页快照可在快照页另存为 HTML。</p>
+            <div class="backup-actions">
+              <button class="secondary" type="button" id="backup-all-export">备份全部设置与数据</button>
+              <button class="secondary" type="button" id="backup-all-import">恢复全部设置与数据</button>
+            </div>
+          </div>
+          <h3 class="settings-subtitle settings-subsection-heading" id="reset-heading">重置</h3>
+          <div class="settings-card" role="group" aria-labelledby="reset-heading">
+            <div class="backup-actions">
+              <button class="secondary" type="button" id="backup-defaults">恢复默认设置</button>
+              <button class="secondary danger" type="button" id="backup-clear-data">清空全部数据</button>
+            </div>
+          </div>
+          <p class="import-status" id="backup-status" role="status"></p>
+        </section>
+        <input id="backup-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="quick-search-dialog" id="site-mirror-dialog" aria-labelledby="site-mirror-title">
+    <form id="site-mirror-form" autocomplete="off" novalidate>
+      <header class="dialog-heading"><h2 id="site-mirror-title">添加镜像</h2></header>
+      <div class="dialog-body publisher-fields">
+        <div class="form-field">
+          <label for="site-mirror-origin">镜像地址</label>
+          <input id="site-mirror-origin" type="text" inputmode="url" spellcheck="false" placeholder="mirror.example.edu" aria-describedby="site-mirror-origin-hint site-mirror-error" autofocus>
+          <p class="field-hint" id="site-mirror-origin-hint">可填写域名或完整网址，规则按域名应用。</p>
+        </div>
+        <div class="form-field">
+          <label for="site-mirror-source">原站规则</label>
+          <select id="site-mirror-source"></select>
+        </div>
+        <p class="field-hint error" id="site-mirror-error" role="status"></p>
+      </div>
+      <footer class="dialog-actions">
+        <button class="text-button danger" id="site-mirror-remove" type="button" hidden>移除镜像</button>
+        <button class="secondary" id="site-mirror-cancel" type="button">取消</button>
+        <button id="site-mirror-save" type="submit">保存</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="quick-search-dialog" id="publisher-dialog" aria-labelledby="publisher-dialog-title">
+    <form id="publisher-form" autocomplete="off" novalidate>
+      <header class="dialog-heading">
+        <h2 id="publisher-dialog-title">添加网站规则</h2>
+        <p id="publisher-notice" role="status"></p>
+      </header>
+      <div class="dialog-body publisher-fields">
+        <div class="publisher-form-group">
+          <div class="form-field">
+            <label for="publisher-origin">域名</label>
+            <input id="publisher-origin" type="text" inputmode="url" spellcheck="false" placeholder="输入域名，或从下方选择网页" aria-describedby="publisher-origin-error" required autofocus>
+            <p class="field-hint error" id="publisher-origin-error" role="status"></p>
+          </div>
+        </div>
+        <div id="publisher-adapter">
+          <label for="publisher-tab">已打开的网页</label>
+          <div class="form-field publisher-test">
+            <select id="publisher-tab" aria-label="选择已打开的测试页面"></select>
+            <button type="button" class="secondary" id="publisher-pick">在网页上选择</button>
+            <button type="button" class="secondary" id="publisher-test">预览</button>
+          </div>
+          <div id="publisher-preview" role="status"></div>
+        </div>
+        <details class="publisher-paths-group" id="publisher-advanced">
+          <summary>高级设置</summary>
+          <label class="publisher-subdomain-option">
+            <span>包含子域名</span>
+            <input class="switch" id="publisher-subdomains" type="checkbox" role="switch">
+          </label>
+          <div class="form-field">
+            <label for="publisher-article-paths">适用路径</label>
+            <textarea id="publisher-article-paths" rows="1" spellcheck="false" placeholder="/articles/*" aria-describedby="publisher-article-paths-error"></textarea>
+            <p class="field-hint error" id="publisher-article-paths-error" role="status"></p>
+          </div>
+          <p class="field-hint">每行一个路径，末尾加 <code>/*</code> 匹配下级页面。留空则不限路径。</p>
+          <details id="publisher-manual" class="publisher-paths-group">
+            <summary>识别与标注位置 <span>CSS 选择器</span></summary>
+            <div id="publisher-selectors" class="form-field"></div>
+            <div id="publisher-regions" class="form-field"></div>
+            <button type="button" class="text-button" id="publisher-region-add">＋ 新增标注区域</button>
+          </details>
+        <details class="publisher-paths-group" id="publisher-paths-group">
+          <summary>期刊主页与卷期</summary>
+          <div class="form-field">
+            <textarea id="publisher-paths" rows="3" spellcheck="false" aria-label="期刊主页与卷期路径" aria-describedby="publisher-paths-hint publisher-paths-error" placeholder="/intr&#10;/intr/issue/*"></textarea>
+            <p class="field-hint" id="publisher-paths-hint">每行一个路径。末尾加 <code>/*</code> 匹配下级页面。</p>
+            <p class="field-hint error" id="publisher-paths-error" role="status"></p>
+          </div>
+        </details>
+        <button type="button" class="text-button" id="publisher-export" title="导出当前填写的单站规则">导出规则（JSON）</button>
+        </details>
+        <p class="field-hint error" id="publisher-error" role="status"></p>
+      </div>
+      <footer class="dialog-actions">
+        <button class="text-button danger" id="publisher-remove" type="button" hidden>移除规则</button>
+        <button class="secondary" id="publisher-cancel" type="button">取消</button>
+        <button id="publisher-save" type="submit">保存</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <template id="journal-update-template">
+    <div popover class="journal-update-menu" role="group" aria-label="更新方式">
+      <button type="button" data-import-source="file" autofocus>上传文件</button>
+      <button type="button" data-import-source="manual">手动添加</button>
+      <button type="button" data-import-source="link">从链接添加</button>
+    </div>
+  </template>
+
+  <dialog class="directory-dialog" id="jif-import-dialog" aria-labelledby="jif-import-title">
+    <form id="jif-import-form">
+      <header class="dialog-heading">
+        <h2 id="jif-import-title">上传文件</h2>
+        <p>期刊影响因子（JIF）</p>
+      </header>
+      <div class="dialog-body">
+        <fieldset class="directory-fields" id="jif-import-fields">
+          <div class="form-field">
+            <label for="jif-file-year-1" id="jif-first-year-label">数据年份</label>
+            <input class="journal-period" id="jif-file-year-1" type="text" maxlength="24">
+          </div>
+          <div id="jif-file-years" hidden></div>
+          <div class="form-field">
+            <label for="jif-file">数据文件</label>
+            <input id="jif-file" type="file" accept=".xlsx,.csv,text/csv" multiple aria-describedby="jif-file-hint">
+            <p class="field-hint" id="jif-file-hint">支持 Excel（.xlsx）和 UTF-8 CSV（.csv），每份最大 15 MB。表格须含「期刊名」和「JIF」或「影响因子」列，ISSN 可选。</p>
+          </div>
+        </fieldset>
+        <ul class="jif-import-preview" id="jif-import-preview" aria-label="JIF 导入预览" tabindex="-1" hidden></ul>
+        <p class="import-status" id="jif-import-status" role="status"></p>
+      </div>
+      <footer class="dialog-actions">
+        <button class="secondary" id="jif-import-cancel" type="button">取消</button>
+        <button type="submit" id="jif-import-submit" disabled>预览导入</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="quick-search-dialog" id="journal-link-dialog" aria-labelledby="journal-link-title">
+    <form id="journal-link-form" autocomplete="off">
+      <header class="dialog-heading">
+        <h2 id="journal-link-title">从链接添加</h2>
+        <p id="journal-link-directory"></p>
+      </header>
+      <div class="dialog-body">
+        <fieldset class="directory-fields journal-link-fields" id="journal-link-fields">
+          <div class="form-field" id="journal-link-name-field" hidden>
+            <label for="journal-link-name">目录名称</label>
+            <input id="journal-link-name" type="text" maxlength="60" placeholder="留空时使用文件名">
+          </div>
+          <div class="form-field">
+            <label for="journal-link-year" id="journal-link-year-label">数据年份</label>
+            <input class="journal-period" id="journal-link-year" type="text" maxlength="24">
+          </div>
+          <div class="form-field">
+            <label for="journal-link-url">表格下载链接</label>
+            <input id="journal-link-url" type="url" placeholder="https://…" aria-describedby="journal-link-format" required>
+            <p class="field-hint" id="journal-link-format">支持可直接下载的 Excel（.xlsx）或 UTF-8 CSV（.csv）。</p>
+          </div>
+        </fieldset>
+        <p class="import-status" id="journal-link-status" role="status"></p>
+      </div>
+      <footer class="dialog-actions">
+        <button class="secondary" type="button" id="journal-link-cancel">取消</button>
+        <button type="submit" id="journal-link-submit">读取表格</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="quick-search-dialog" id="backup-dialog" aria-labelledby="backup-dialog-title" aria-describedby="backup-detail">
+    <form id="backup-form">
+      <header class="dialog-heading">
+        <h2 id="backup-dialog-title"></h2>
+        <p id="backup-detail"></p>
+      </header>
+      <div class="dialog-body">
+        <fieldset class="directory-fields" id="backup-journal-choices" aria-label="选择期刊目录" hidden></fieldset>
+        <p class="import-status" id="backup-dialog-status" role="status"></p>
+      </div>
+      <footer class="dialog-actions">
+        <button class="secondary" type="button" id="backup-cancel" autofocus>取消</button>
+        <button type="submit" id="backup-confirm"></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="quick-search-dialog cleanup-dialog" id="history-cleanup-dialog" aria-labelledby="history-cleanup-title" aria-describedby="history-cleanup-description">
+    <form id="history-cleanup-form">
+      <header class="dialog-heading">
+        <h2 id="history-cleanup-title">清理搜索历史</h2>
+        <p id="history-cleanup-description">所选记录及关联网页快照将被删除。此操作无法撤销。</p>
+      </header>
+      <div class="dialog-body">
+        <div class="form-field">
+          <label for="history-cleanup-range">清理范围</label>
+          <select id="history-cleanup-range">
+            <option value="all">全部记录</option>
+          </select>
+        </div>
+        <p class="import-status" id="history-cleanup-preview" role="status"></p>
+      </div>
+      <footer class="dialog-actions">
+        <button class="secondary" type="button" id="history-cleanup-cancel" autofocus>取消</button>
+        <button class="danger" type="submit" id="history-cleanup-confirm" disabled>清理记录</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="directory-dialog" id="directory-dialog" aria-labelledby="directory-dialog-title">
+    <form id="directory-form">
+      <header class="dialog-heading">
+        <h2 id="directory-dialog-title"></h2>
+        <p id="directory-current"></p>
+      </header>
+
+      <div class="dialog-body">
+        <fieldset class="directory-fields" id="directory-fields">
+          <div class="form-field" id="directory-name-field" hidden>
+            <label for="directory-name">目录名称</label>
+            <input id="directory-name" type="text" maxlength="60" aria-describedby="directory-name-hint">
+            <p class="field-hint" id="directory-name-hint">用于区分多个自定义目录，留空时使用文件名。</p>
+          </div>
+
+          <div class="form-field" id="version-field" hidden>
+            <label for="directory-version" id="directory-version-label"></label>
+            <input class="journal-period" id="directory-version" type="text" maxlength="24" aria-describedby="directory-version-hint">
+            <p class="field-hint" id="directory-version-hint"></p>
+          </div>
+
+          <div class="form-field">
+            <label for="directory-file">数据文件</label>
+            <input id="directory-file" type="file" aria-describedby="directory-format">
+            <p class="field-hint" id="directory-format"></p>
+          </div>
+
+          <div class="workbook-fields" id="workbook-fields" hidden>
+            <div class="workbook-source">
+              <div class="form-field" id="sheet-field">
+                <label for="directory-sheet">工作表</label>
+                <select id="directory-sheet"></select>
+              </div>
+              <div class="form-field">
+                <label for="directory-header-row">表头所在行</label>
+                <input id="directory-header-row" type="number" inputmode="numeric" min="0" step="1" required aria-describedby="directory-header-hint">
+                <p class="field-hint" id="directory-header-hint">从 1 开始计数，填 0 表示无表头。</p>
+              </div>
+            </div>
+            <section class="column-section" aria-labelledby="column-heading">
+              <h3 id="column-heading">读取哪些列</h3>
+              <p class="field-hint" id="column-hint"></p>
+              <div class="column-fields" id="column-fields"></div>
+              <p class="field-hint" id="column-format"></p>
+            </section>
+          </div>
+        </fieldset>
+
+        <div class="form-actions dialog-resources">
+          <a id="directory-resource" hidden></a>
+          <button id="directory-copy-prompt" class="text-button" type="button" hidden>复制 AI 整理提示词</button>
+          <button id="directory-download" class="text-button" type="button" hidden>下载当前目录</button>
+          <button id="directory-delete" class="text-button danger" type="button" hidden>删除目录</button>
+        </div>
+        <p class="import-status" id="import-status" role="status"></p>
+      </div>
+
+      <footer class="dialog-actions">
+        <button id="directory-cancel" class="secondary" type="button">取消</button>
+        <button id="directory-submit" type="submit" formnovalidate disabled>导入</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="quick-search-dialog" id="quick-search-dialog" aria-labelledby="quick-search-dialog-title">
+    <form id="quick-search-form">
+      <header class="dialog-heading">
+        <h2 id="quick-search-dialog-title">添加指令</h2>
+      </header>
+      <div class="dialog-body">
+        <fieldset class="directory-fields quick-search-fields" id="quick-search-fields">
+          <div class="form-field">
+            <label for="quick-search-keyword">指令</label>
+            <input id="quick-search-keyword" type="text" maxlength="32" placeholder="例如 pubmed" autocomplete="off" spellcheck="false" required autofocus>
+          </div>
+          <div class="form-field">
+            <label for="quick-search-type">搜索方式</label>
+            <select id="quick-search-type">
+              <option value="url">网址模板</option>
+              <option value="labs">Scholar Labs</option>
+              <option value="wos">Web of Science Core Collection</option>
+            </select>
+          </div>
+          <div class="form-field quick-search-template" id="quick-search-template-field">
+            <label for="quick-search-template">网址模板</label>
+            <input id="quick-search-template" type="text" placeholder="https://example.com/?q={query}" autocomplete="off" spellcheck="false" aria-describedby="quick-search-template-hint" required>
+            <p class="field-hint" id="quick-search-template-hint">用 <code>{query}</code> 表示关键词的位置。</p>
+          </div>
+        </fieldset>
+        <p class="import-status error" id="quick-search-error" role="status"></p>
+      </div>
+      <footer class="dialog-actions">
+        <button id="quick-search-delete" type="button" hidden>删除指令</button>
+        <button id="quick-search-cancel" class="secondary" type="button">取消</button>
+        <button id="quick-search-save" type="submit">保存</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="quick-search-dialog" id="selection-search-dialog" aria-labelledby="selection-search-dialog-title">
+    <form id="selection-search-form">
+      <header class="dialog-heading">
+        <h2 id="selection-search-dialog-title">添加项目</h2>
+      </header>
+      <div class="dialog-body">
+        <fieldset class="directory-fields quick-search-fields selection-search-dialog-fields" id="selection-search-fields">
+          <div class="form-field">
+            <label for="selection-search-name">名称</label>
+            <input id="selection-search-name" type="text" maxlength="8" placeholder="例如 知网" autocomplete="off" required>
+          </div>
+          <div class="form-field">
+            <label for="selection-search-url">网址模板</label>
+            <input id="selection-search-url" type="text" placeholder="example.com/search?q={query}" autocomplete="off" spellcheck="false" aria-describedby="selection-search-url-hint" required>
+            <p class="field-hint" id="selection-search-url-hint">用 <code>{query}</code> 表示选中的文字，网址可省略 https://。</p>
+          </div>
+        </fieldset>
+        <p class="import-status error" id="selection-search-dialog-status" role="status"></p>
+      </div>
+      <footer class="dialog-actions">
+        <button id="selection-search-delete" class="text-button danger" type="button" hidden>删除项目</button>
+        <button id="selection-search-cancel" class="secondary" type="button">取消</button>
+        <button id="selection-search-submit" type="submit">保存</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="directory-dialog directory-view" id="directory-view" aria-labelledby="directory-view-title">
+    <div class="directory-view-layout">
+      <header class="dialog-heading">
+        <h2 id="directory-view-title"></h2>
+        <p id="directory-view-summary"></p>
+      </header>
+      <div class="dialog-body">
+        <div class="form-field" id="directory-view-search-field">
+          <label for="directory-view-search" id="directory-view-search-label">搜索期刊</label>
+          <input id="directory-view-search" type="search" autocomplete="off">
+        </div>
+        <p class="directory-view-empty" id="directory-view-empty" hidden></p>
+        <table class="directory-table" id="directory-view-table" aria-labelledby="directory-view-title">
+          <thead><tr id="directory-view-columns"></tr></thead>
+          <tbody id="directory-view-rows"></tbody>
+        </table>
+      </div>
+      <footer class="dialog-actions directory-view-actions">
+        <div class="directory-pagination" id="directory-pagination">
+          <button class="secondary" id="directory-page-prev" type="button">上一页</button>
+          <span id="directory-page-status" aria-live="polite"></span>
+          <button class="secondary" id="directory-page-next" type="button">下一页</button>
+        </div>
+        <span class="directory-view-footer-buttons">
+          <button id="directory-view-add" type="button" hidden>添加期刊</button>
+          <button id="directory-view-manage" class="secondary" type="button" hidden>前往数据管理</button>
+          <button id="directory-view-close" class="secondary" type="button">关闭</button>
+        </span>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="directory-dialog journal-edit" id="journal-edit-dialog" aria-labelledby="journal-edit-title">
+    <form id="journal-edit-form">
+      <header class="dialog-heading">
+        <h2 id="journal-edit-title">编辑期刊</h2>
+        <p id="journal-edit-current"></p>
+      </header>
+
+      <div class="dialog-body">
+        <fieldset class="directory-fields journal-edit-fields" id="journal-edit-fields">
+          <div class="form-field" id="journal-edit-directory-field" hidden>
+            <label for="journal-edit-directory">目录名称</label>
+            <input id="journal-edit-directory" type="text" maxlength="60" disabled>
+          </div>
+          <div class="form-field" id="journal-edit-jif-year-field" hidden>
+            <label for="journal-edit-jif-year" id="journal-edit-year-label">数据年份</label>
+            <input class="journal-period" id="journal-edit-jif-year" type="text" maxlength="24" aria-describedby="journal-edit-year-hint" disabled>
+            <p class="field-hint" id="journal-edit-year-hint"></p>
+          </div>
+          <div class="form-field">
+            <label for="journal-edit-name">期刊名</label>
+            <input id="journal-edit-name" type="text" maxlength="256" required>
+          </div>
+          <div class="form-field" id="journal-edit-issn-field">
+            <label for="journal-edit-issn">ISSN</label>
+            <input id="journal-edit-issn" type="text" maxlength="64" aria-describedby="journal-edit-issn-hint">
+            <p class="field-hint" id="journal-edit-issn-hint">多个 ISSN 用逗号、顿号或分号分隔，可留空。</p>
+          </div>
+          <div class="form-field" id="journal-edit-alias-field" hidden>
+            <label for="journal-edit-alias">曾用名</label>
+            <input id="journal-edit-alias" type="text" maxlength="1024" aria-describedby="journal-edit-alias-hint">
+            <p class="field-hint" id="journal-edit-alias-hint">多个名称用分号分隔，可留空。</p>
+          </div>
+          <div class="form-field" id="journal-edit-jif-field" hidden>
+            <label for="journal-edit-jif">JIF</label>
+            <input id="journal-edit-jif" type="text" maxlength="12" placeholder="例如 2.4 或 &lt;0.1" aria-describedby="journal-edit-jif-hint">
+            <p class="field-hint" id="journal-edit-jif-hint">留空可隐藏这条 JIF。</p>
+          </div>
+          <section class="column-section" id="journal-edit-metrics-section">
+            <h3>指标</h3>
+            <p class="field-hint" id="journal-edit-metrics-hint"></p>
+            <div class="journal-edit-metrics" id="journal-edit-metrics"></div>
+            <button id="journal-edit-add" class="text-button" type="button">添加一行</button>
+          </section>
+        </fieldset>
+        <p class="import-status error" id="journal-edit-status" role="status"></p>
+      </div>
+
+      <footer class="dialog-actions journal-edit-actions">
+        <button id="journal-edit-delete" class="text-button danger" type="button" hidden>删除期刊</button>
+        <button id="journal-edit-cancel" class="secondary" type="button">取消</button>
+        <button id="journal-edit-submit" type="submit">保存</button>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>

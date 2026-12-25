@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN" class="popup">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CC 学术助手</title>
+  <link rel="stylesheet" href="extension.css">
+  <link rel="stylesheet" href="article-popup.css">
+  <script defer src="jcr-data.js"></script>
+  <script defer src="site-page.js"></script>
+  <script defer src="publisher-launch.js"></script>
+  <script defer src="search-history.js"></script>
+  <script defer src="search-save-ui.js"></script>
+  <script defer src="article-links.js"></script>
+  <script defer src="reading-store.js"></script>
+  <script defer src="article-tab.js"></script>
+  <script defer src="article-popup.js"></script>
+  <script defer src="popup.js"></script>
+  <script defer src="mirror-popup.js"></script>
+</head>
+<body class="action-popup">
+  <header class="popup-header">
+    <div class="brand">
+      <img class="brand-mark" src="icons/icon-128.png" alt="" width="128" height="128">
+      <div>
+        <h1>CC 学术助手</h1>
+        <p class="brand-subtitle" lang="en">CC Scholar Plus</p>
+      </div>
+    </div>
+    <button class="utility" type="button" id="settings">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 .8-2h4.4l.8 2 2 .9 2.1-.8 3.1 3.1-.8 2.1.6 1.5 2 .8v4.4l-2 .8-.9 2 .8 2.1-3.1 3.1-2.1-.8-1.5.6-.8 2h-4.4l-.8-2-2-.9-2.1.8-3.1-3.1.8-2.1-.6-1.5-2-.8v-4.4l2-.8.9-2-.8-2.1L5 4.1l2.1.8Z" transform="translate(2 1) scale(.83)"/><circle cx="12" cy="12" r="3"/></svg>
+      设置
+    </button>
+  </header>
+
+  <main>
+    <section class="journal-lookup" aria-label="期刊查询">
+      <form id="journal-lookup-form" role="search" aria-label="查期刊">
+        <div class="journal-lookup-field">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+          <input id="journal-lookup-query" type="search" maxlength="256" autocomplete="off" spellcheck="false"
+            placeholder="输入期刊名或 ISSN" aria-label="期刊名或 ISSN">
+        </div>
+        <button class="utility" type="submit" disabled>查期刊</button>
+      </form>
+      <div class="journal-lookup-output">
+        <div role="status" aria-atomic="true">
+          <h2 id="journal-lookup-name"></h2>
+          <p id="journal-lookup-status"></p>
+        </div>
+        <div id="journal-lookup-details" class="metric-detail" role="region" aria-label="期刊指标" hidden></div>
+        <a id="journal-lookup-settings" class="utility" href="setting.html#journals" target="_blank" rel="noopener" hidden>打开期刊数据设置 ↗</a>
+      </div>
+    </section>
+
+    <section class="current-site" aria-label="当前网页">
+      <section id="article-card" aria-labelledby="article-title" hidden>
+        <p class="article-context">当前论文</p>
+        <h2 id="article-title"></h2>
+        <button class="utility article-title-toggle" id="article-title-toggle" type="button" aria-expanded="false" aria-controls="article-title" hidden>显示完整标题</button>
+        <p class="article-meta"><span id="article-byline"></span><span id="article-venue"></span></p>
+        <div class="article-metrics" id="article-metrics">
+          <details id="journal-metric">
+            <summary><strong>期刊指标</strong><span class="metric-summary" id="journal-summary">正在读取…</span></summary>
+            <div class="metric-detail" id="journal-detail"></div>
+          </details>
+          <details id="article-metric" hidden>
+            <summary><strong>论文指标</strong><span class="metric-summary" id="article-summary" role="status"></span></summary>
+            <div class="metric-detail">
+              <div id="article-metric-detail"></div>
+              <div class="crossref-feedback" id="crossref-feedback" hidden>
+                <span>Crossref 被引</span>
+                <div>
+                  <span id="crossref-status" role="status"></span>
+                  <button id="crossref-retry" type="button" hidden aria-label="重试查询 Crossref 被引">重试</button>
+                </div>
+              </div>
+              <a id="publisher-metrics-link" class="utility" target="_blank" rel="noopener noreferrer" hidden>查看出版社指标 ↗</a>
+              <button id="publisher-metrics-open" class="utility" type="button" hidden>查看出版社指标</button>
+              <p id="article-metric-status" role="status" hidden></p>
+            </div>
+          </details>
+        </div>
+        <section class="article-find" aria-labelledby="article-find-title">
+          <h3 id="article-find-title">查找本文</h3>
+          <div class="article-destinations">
+            <button id="article-wos" type="button">Web of Science ↗</button>
+            <a id="article-scholar" target="_blank" rel="noopener noreferrer">谷歌学术 ↗</a>
+            <a id="article-scihub" target="_blank" rel="noopener noreferrer" hidden>Sci-Hub ↗</a>
+          </div>
+          <div id="wos-handoff" hidden>
+            <p>在 Web of Science 高级检索中使用此检索式。</p>
+            <input id="wos-query" readonly aria-label="Web of Science 检索式">
+            <a href="https://www.webofscience.com/wos/woscc/advanced-search" target="_blank" rel="noopener noreferrer">打开高级检索 ↗</a>
+          </div>
+        </section>
+        <div class="article-utilities" id="article-utilities">
+          <button class="utility" id="article-read-later" type="button">稍后阅读</button>
+          <button class="utility" id="article-copy" type="button">复制文献信息</button>
+        </div>
+        <div class="article-feedback">
+          <p id="article-status" role="status" hidden></p>
+          <button class="utility" id="article-reading-purpose" type="button" hidden>加阅读目的</button>
+          <button class="utility" id="article-reading-undo" type="button" hidden>撤销</button>
+        </div>
+      </section>
+      <div class="current-site-row">
+        <p class="current-site-identity" role="status"><strong id="current-site-name">识别中…</strong><span id="current-page-type"></span></p>
+        <div class="current-site-actions">
+          <button class="utility" type="button" id="mirror-select-toggle" aria-expanded="false" aria-controls="mirror-controls" hidden>
+            <span>手动选择站点</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+          <button type="button" class="utility" id="publisher-start" hidden>修改本站识别标注规则</button>
+          <a class="utility" id="publisher-settings" href="setting.html#custom-publisher-group" target="_blank" rel="noopener">全部网站规则</a>
+      <div class="mirror-controls" id="mirror-controls" hidden>
+        <div class="mirror-heading">
+          <label for="mirror-select">站点识别规则</label>
+
+        </div>
+        <select id="mirror-select" aria-describedby="mirror-rule-hint"></select>
+        <p class="current-site-feedback" id="mirror-rule-hint" hidden>根据当前页的论文标题、刊名或 ISSN 等信息识别。</p>
+        <div class="mirror-controls-actions">
+          <a class="utility" id="mirror-manage" href="setting.html#site-mirrors" target="_blank" rel="noopener" hidden>管理规则</a>
+          <button class="utility" type="button" id="mirror-cancel">取消</button>
+          <button class="utility mirror-enable" type="button" id="mirror-enable" disabled>启用当前站点</button>
+        </div>
+        <p class="current-site-feedback" id="mirror-status" role="status" hidden></p>
+      </div>
+      <p class="current-site-feedback" id="current-site-hint" role="status" hidden></p>
+    </section>
+
+    <div class="popup-page-tools">
+      <div class="current-page-actions" id="current-page-actions" aria-label="当前网页操作" role="group" hidden>
+        <a id="current-journal" class="feature context-primary" hidden href="setting.html#journals" target="_blank" rel="noopener">
+          <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V6a2 2 0 0 1 2-2h12.5v16H6a2 2 0 0 1 0-4h12.5M8 8h6m-6 4h4"/></svg></span>
+          <span><strong>期刊目录与影响因子</strong></span>
+          <span class="feature-meta" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+        </a>
+        <button class="feature" id="save-current-search" type="button">
+          <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></span>
+          <span><strong>保存当前检索</strong></span>
+          <span class="feature-meta save-search-chevron" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+        </button>
+        <button class="feature" id="capture-web-snapshot" type="button" hidden>
+          <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M4 8.5h16M12 11.5v5m-2.5-2.5h5"/></svg></span>
+          <span><strong>保存网页快照</strong></span>
+        </button>
+      </div>
+      <p class="popup-status" id="popup-status" role="status" hidden></p>
+    </div>
+
+    <nav class="rows popup-history" aria-label="查看记录">
+      <a class="feature" href="history.html">
+        <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 1 2.4 5.9M3.5 6.5V12H9m3-4v4l2.8 1.8"/></svg></span>
+        <span><strong>搜索历史</strong></span>
+        <span class="feature-meta" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+      </a>
+      <a class="feature" href="reading.html" target="_blank" rel="noopener">
+        <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h5.5A3.5 3.5 0 0 1 12 8v12a3.5 3.5 0 0 0-3.5-3.5H3zm18 0h-5.5A3.5 3.5 0 0 0 12 8v12a3.5 3.5 0 0 1 3.5-3.5H21z"/></svg></span>
+        <span><strong>稍后阅读列表</strong></span>
+        <span class="feature-meta" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+      </a>
+      <a class="feature" href="reading.html#excerpts" target="_blank" rel="noopener">
+        <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5 4 4M6 14l8.5-8.5a2.8 2.8 0 0 1 4 4L10 18H6zm-2 6h16"/></svg></span>
+        <span><strong>摘录</strong></span>
+        <span class="feature-meta" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+      </a>
+      <a class="feature" id="snapshot-history" href="history.html?snapshots=1">
+        <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M4 8.5h16"/></svg></span>
+        <span><strong>网页快照</strong></span>
+        <span class="feature-meta" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+      </a>
+      <button class="feature" id="open-pdf-current" type="button" hidden>
+        <span class="feature-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6zm8 0v4h4M9 12h6m-6 4h6"/></svg></span>
+        <span><strong>用 CC 学术阅读器打开</strong></span>
+        <span class="feature-meta" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span>
+      </button>
+    </nav>
+  </main>
+  <dialog class="history-sheet" id="article-purpose" aria-labelledby="article-purpose-title">
+    <form id="article-purpose-form">
+      <h2 id="article-purpose-title">阅读目的</h2>
+      <label class="sheet-field">项目<input name="project" maxlength="80" autofocus></label>
+      <label class="sheet-field">阅读目的<textarea name="note" rows="3" maxlength="1000"></textarea></label>
+      <p id="article-purpose-status" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button class="secondary" id="article-purpose-cancel" type="button">取消</button>
+        <button class="primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

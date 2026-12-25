@@ -1,0 +1,18 @@
+::highlight(cc-scholar-excerpt) {
+  background-color: light-dark(rgb(255 211 62 / 58%), rgb(255 204 58 / 30%));
+}
+
+#cc-excerpt-notice {
+  all: initial;
+  position: fixed;
+  inset: auto auto 20px 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  max-width: calc(100vw - 32px);
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #28242e;
+  color: #fff;
+  font: 500 13px/1.4 system-ui, sans-serif;
+  pointer-events: none;
+}

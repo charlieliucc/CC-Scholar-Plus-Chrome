@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src blob:; img-src data:; font-src data:; form-action 'none'; base-uri 'none'">
+  <title>网页快照 · CC 学术助手</title>
+  <link rel="stylesheet" href="extension.css">
+  <link rel="stylesheet" href="web-snapshot.css">
+  <script src="web-snapshot-store.js" defer></script>
+  <script src="web-snapshot-html.js" defer></script>
+  <script src="web-snapshot.js" defer></script>
+</head>
+<body class="snapshot-view">
+  <header class="snapshot-heading">
+    <div>
+      <h1 id="snapshot-title">网页快照</h1>
+      <div class="snapshot-meta">
+        <time id="snapshot-time" hidden></time>
+        <a id="snapshot-original" target="_blank" rel="noopener noreferrer" hidden>打开原网页</a>
+      </div>
+    </div>
+    <div class="snapshot-actions">
+      <select id="snapshot-versions" aria-label="快照保存时间" hidden></select>
+      <button id="snapshot-download" class="utility" type="button" disabled>导出 HTML</button>
+    </div>
+  </header>
+  <p id="snapshot-status" role="status">正在打开网页快照…</p>
+  <iframe id="snapshot-preview" title="已保存的网页" sandbox="allow-popups allow-popups-to-escape-sandbox" hidden></iframe>
+</body>
+</html>

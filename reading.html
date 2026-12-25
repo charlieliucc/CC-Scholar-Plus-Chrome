@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>稍后阅读 · CC 学术助手</title>
+  <link rel="stylesheet" href="extension.css">
+  <link rel="stylesheet" href="reading.css">
+  <script defer src="site-page.js"></script>
+  <script defer src="search-history.js"></script>
+  <script defer src="article-links.js"></script>
+  <script defer src="article-tab.js"></script>
+  <script defer src="reading-store.js"></script>
+  <script defer src="reading.js"></script>
+  <script defer src="excerpt-model.js"></script>
+  <script defer src="excerpt-library.js"></script>
+</head>
+<body class="reading">
+  <main>
+    <header class="reading-header">
+      <div><p class="reading-brand">CC 学术助手</p><h1 id="reading-heading">稍后阅读</h1></div>
+      <button class="primary" id="scan-tabs" type="button">收纳当前窗口的论文</button>
+    </header>
+    <nav class="reading-navigation" aria-label="阅读">
+      <a href="#reading" aria-current="page">稍后阅读</a>
+      <a href="#excerpts">摘录</a>
+    </nav>
+    <div id="reading-pane">
+      <div class="reading-filters">
+        <input id="search-reading" type="search" aria-label="搜索论文" placeholder="搜索论文或阅读目的">
+        <select id="state-filter" aria-label="阅读状态"><option value="">全部状态</option><option value="unread">待读</option><option value="skimmed">已扫读</option><option value="read">已读</option></select>
+        <select id="project-filter" aria-label="项目"></select>
+      </div>
+      <p class="reading-status" id="reading-status" role="status" hidden></p>
+      <p class="reading-status" id="reading-empty" hidden></p>
+      <ol id="reading-list" aria-label="阅读列表"></ol>
+    </div>
+    <div id="excerpt-pane" hidden>
+      <div class="reading-filters">
+        <input id="search-excerpts" type="search" aria-label="搜索摘录" placeholder="搜索摘录或来源">
+      </div>
+      <div id="excerpt-filter" class="reading-actions" hidden>
+        <span id="excerpt-filter-title"></span>
+        <button id="excerpt-clear-filter" class="utility" type="button">查看全部摘录</button>
+      </div>
+      <p class="reading-status" id="excerpt-status" role="status" hidden></p>
+      <p class="reading-status" id="excerpt-empty" hidden></p>
+      <div id="excerpt-groups"></div>
+    </div>
+  </main>
+  <dialog class="history-sheet" id="excerpt-remove-dialog" aria-labelledby="excerpt-remove-title">
+    <form>
+      <h2 id="excerpt-remove-title">删除这条摘录？</h2>
+      <p class="reading-status" id="excerpt-remove-status" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button id="excerpt-remove-cancel" class="secondary" type="button" autofocus>取消</button>
+        <button id="excerpt-remove-confirm" class="primary" type="submit">删除</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="history-sheet" id="details-dialog" aria-labelledby="details-title">
+    <form id="details-form">
+      <h2 id="details-title">项目与阅读目的</h2>
+      <label class="sheet-field">项目<input name="project" maxlength="80" autofocus></label>
+      <label class="sheet-field">阅读目的<textarea name="note" rows="3" maxlength="1000"></textarea></label>
+      <label class="check"><input type="checkbox" name="priority"> 优先读</label>
+      <p class="reading-error" id="details-status" role="status" hidden></p>
+      <div class="dialog-actions"><button class="secondary" id="details-close" type="button">取消</button><button class="primary">保存</button></div>
+    </form>
+  </dialog>
+  <dialog class="history-sheet" id="remove-dialog" aria-labelledby="remove-title">
+    <form id="remove-form">
+      <h2 id="remove-title">移除阅读条目</h2>
+      <p id="remove-paper"></p>
+      <p class="reading-error" id="remove-status" role="status" hidden></p>
+      <div class="dialog-actions"><button class="secondary" id="remove-close" type="button" autofocus>取消</button><button class="primary">移除</button></div>
+    </form>
+  </dialog>
+  <dialog class="history-sheet batch-sheet" id="batch-dialog" aria-labelledby="batch-title">
+    <form id="batch-form">
+      <h2 id="batch-title">收纳当前窗口的论文</h2>
+      <p class="reading-status" id="batch-status" role="status"></p>
+      <ol id="batch-list" aria-label="待收纳标签页"></ol>
+      <label class="sheet-field">项目<input name="project" maxlength="80" placeholder="留空则暂不归类"></label>
+      <label class="check"><input type="checkbox" name="closeTabs"> 保存后关闭已成功收纳的标签页</label>
+      <div class="dialog-actions"><button class="secondary" id="batch-close" type="button" autofocus>取消</button><button class="primary" id="batch-submit" disabled>加入待读</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,12 @@
+Mozilla PDF.js 6.5.438 (Apache License 2.0)
+https://github.com/mozilla/pdf.js/releases/tag/v6.5.438
+
+Generic distribution SHA-256 (localization, styles and rendering resources)
+fcbe9ba21d9911843e3502adc178a7f549a524a4055f887bedc942e5490c6ba1
+Legacy distribution SHA-256 (viewer modules and workers)
+55138aa33b5f1f6f68809895338b947f395f344eb6381d424b2420d6daa6a844
+
+CC's integration is loaded by web/viewer.html. CC modifies web/viewer.css and
+web/viewer.mjs for the outline layout, outline navigation, page-width zoom and embedded initialization.
+CC adds font style information in build/pdf.worker.mjs for reference previews.
+The release's demonstration document, debugger and source maps are omitted.

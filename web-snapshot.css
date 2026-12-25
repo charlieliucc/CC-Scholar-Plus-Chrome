@@ -1,0 +1,25 @@
+.snapshot-view {
+  min-height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.snapshot-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem 1.25rem;
+  padding: .85rem clamp(.9rem, 3vw, 1.8rem);
+  background: var(--surface);
+  border-block-end: 1px solid var(--line);
+}
+.snapshot-heading > div:first-child { min-width: 0; }
+.snapshot-heading h1 { font-size: 1.13rem; margin: 0 0 .35rem; overflow-wrap: anywhere; }
+.snapshot-meta, .snapshot-actions { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
+.snapshot-meta { font-size: .84rem; color: var(--muted); }
+.snapshot-meta a { color: inherit; text-underline-offset: .18em; }
+.snapshot-actions select { max-width: 100%; }
+#snapshot-status { margin: 1rem clamp(.9rem, 3vw, 1.8rem); color: var(--muted); }
+#snapshot-preview { width: 100%; border: 0; flex: 1 1 auto; background: white; }

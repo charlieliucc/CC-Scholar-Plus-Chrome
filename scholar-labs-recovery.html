@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN" class="settings-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>继续 Scholar Labs 检索</title>
+  <link rel="stylesheet" href="extension.css">
+  <link rel="stylesheet" href="setting.css">
+  <script src="quick-search.js" defer></script>
+  <script src="scholar-labs-recovery.js" defer></script>
+</head>
+<body>
+  <main class="settings-page">
+    <header class="page-header"><h1>继续 Scholar Labs 检索</h1></header>
+    <div class="settings-card backup-card">
+      <p id="reason" role="status">正在读取原问题…</p>
+      <div class="form-field" id="original-question" hidden>
+        <label for="question">原问题</label>
+        <textarea id="question" rows="5" readonly></textarea>
+      </div>
+      <div class="backup-actions">
+        <button class="primary" id="copy-question" type="button" hidden>复制问题</button>
+        <a class="utility" id="open-labs" target="_blank" rel="noopener noreferrer">打开 Scholar Labs</a>
+      </div>
+      <p class="import-status" id="copy-status" role="status"></p>
+    </div>
+  </main>
+</body>
+</html>

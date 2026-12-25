@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN" class="popup history-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>搜索历史 · CC 学术助手</title>
+  <link rel="stylesheet" href="extension.css">
+  <link rel="stylesheet" href="history.css">
+  <script src="search-history.js" defer></script>
+  <script src="web-snapshot-store.js" defer></script>
+  <script src="search-save-ui.js" defer></script>
+  <script src="history.js" defer></script>
+</head>
+<body class="history-page">
+  <header class="popup-header">
+    <div class="history-heading">
+      <a class="utility back" href="popup.html" aria-label="返回 CC 学术助手">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </a>
+      <h1>搜索历史</h1>
+      <a id="history-tab" class="utility" href="history.html" target="_blank" rel="noopener" aria-label="在标签页打开搜索历史" title="在标签页打开搜索历史" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6m0-6-8 8m6 0v6H5V7h6"/></svg>
+      </a>
+    </div>
+    <div class="header-actions">
+      <button id="save" class="primary" type="button" hidden>保存当前检索</button>
+      <button id="export" class="secondary" type="button" popovertarget="export-options" disabled>导出</button>
+      <div id="export-options" class="history-popover" popover>
+        <button type="button" id="export-csv">导出 CSV</button>
+        <button type="button" id="export-json">导出 JSON</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="search-controls">
+      <div class="search-field">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></svg>
+        <input type="search" id="history-search" placeholder="搜索历史记录" aria-label="搜索历史记录">
+      </div>
+      <div class="source-picker">
+        <select id="source" aria-label="检索来源"><option value="">全部来源</option></select>
+        <span class="source-short-label" id="source-short-label" aria-hidden="true">全部来源</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div class="view-controls">
+      <fieldset class="segments" aria-label="时间分组">
+        <label><input type="radio" name="grouping" value="day" checked><span>按日</span></label>
+        <label><input type="radio" name="grouping" value="week"><span>按周</span></label>
+      </fieldset>
+      <div class="view-actions">
+        <button id="favorites" type="button" class="secondary" aria-pressed="false">收藏</button>
+        <button id="filter" type="button" class="secondary" popovertarget="filter-options">筛选</button>
+        <button id="select-records" type="button" class="secondary" aria-pressed="false">选择</button>
+      </div>
+      <div id="filter-options" class="history-popover" popover>
+        <label>项目<select id="project-filter"></select></label>
+        <label>起始日期<input id="date-from" type="date"></label>
+        <label>结束日期<input id="date-to" type="date"></label>
+        <label class="snapshot-filter"><input id="snapshot-filter" type="checkbox">仅显示有快照的记录</label>
+        <button type="button" class="secondary" id="clear-filters" disabled>清除项目和日期</button>
+      </div>
+    </div>
+    <p id="filter-summary" role="status" hidden></p>
+    <p id="message" role="status" hidden></p>
+    <p id="empty" hidden></p>
+    <div class="history-layout">
+      <ol id="history" aria-label="已保存的检索" tabindex="0"></ol>
+      <aside id="record-detail" aria-label="检索详情" hidden></aside>
+    </div>
+    <div class="selection-bar" id="selection-bar" hidden>
+      <button id="select-all" type="button" class="secondary">全选筛选结果</button>
+      <span id="selection-count" aria-live="polite"></span>
+      <button id="delete-selected" type="button" class="danger" disabled>删除所选</button>
+    </div>
+  </main>
+  <dialog class="history-sheet" id="delete-confirmation" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <form id="delete-form">
+      <h2 id="delete-title">删除历史记录</h2>
+      <p id="delete-description"></p>
+      <p id="delete-status" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button id="delete-cancel" type="button" class="secondary" autofocus>取消</button>
+        <button id="delete-commit" type="submit" class="danger">删除</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="history-sheet" id="annotation" aria-labelledby="annotation-title">
+    <form id="annotation-form">
+      <h2 id="annotation-title">项目与备注</h2>
+      <label class="sheet-field">项目<input id="record-project" list="project-names" maxlength="80" placeholder="选择或输入项目" autofocus></label>
+      <datalist id="project-names"></datalist>
+      <label class="sheet-field">备注<textarea id="record-note" rows="4" maxlength="1000"></textarea></label>
+      <p id="annotation-status" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button id="annotation-cancel" type="button" class="secondary">取消</button>
+        <button id="annotation-save" type="submit" class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

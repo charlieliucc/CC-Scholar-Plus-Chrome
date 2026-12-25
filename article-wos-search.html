@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>在 Web of Science 检索论文</title>
+  <link rel="stylesheet" href="extension.css">
+  <link rel="stylesheet" href="article-popup.css">
+  <script defer src="article-wos-search.js"></script>
+</head>
+<body class="wos-search">
+  <main>
+    <h1>在 Web of Science 检索论文</h1>
+    <p>自动检索未能提交。复制下方检索式，在 Web of Science 高级检索中搜索。</p>
+    <label id="wos-search-title" hidden>检索式
+      <input id="wos-query" readonly>
+    </label>
+    <div class="wos-search-actions">
+      <button id="wos-copy" class="utility" type="button" hidden>复制检索式</button>
+      <a class="utility" href="https://www.webofscience.com/wos/woscc/advanced-search" target="_blank" rel="noopener noreferrer">打开高级检索 ↗</a>
+    </div>
+    <p id="wos-copy-status" role="status" hidden></p>
+  </main>
+</body>
+</html>

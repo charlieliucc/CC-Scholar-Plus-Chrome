@@ -1,0 +1,304 @@
+{
+  "manifest_version": 3,
+  "name": "CC 学术助手",
+  "description": "快速检索论文、查询期刊分区，保存待读论文和划线摘录。",
+  "version": "0.11.4",
+  "permissions": [
+    "storage",
+    "alarms",
+    "search",
+    "activeTab",
+    "scripting",
+    "pageCapture",
+    "offscreen",
+    "webRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "optional_permissions": ["downloads"],
+  "host_permissions": [
+    "file:///*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["pdf-open.html", "vendor/pdfjs/web/viewer.html"],
+      "matches": ["https://*/*", "http://*/*"]
+    }
+  ],
+  "background": {
+    "service_worker": "history-store.js"
+  },
+  "omnibox": {
+    "keyword": "s"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "24": "icons/icon-24.png",
+      "32": "icons/icon-32.png"
+    },
+    "default_title": "CC 学术助手",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["pdf-reader-model.js", "pdf-reader-inline.js"],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.webofscience.com/wos/*",
+        "https://webofscience.clarivate.cn/wos/*"
+      ],
+      "js": [
+        "records.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.webofscience.com/wos/*",
+        "https://webofscience.clarivate.cn/wos/*"
+      ],
+      "js": [
+        "jcr-data.js",
+        "search-history.js",
+        "site-page.js",
+        "journal-preferences.js",
+        "journal-sources.js",
+        "journal-labels.js",
+        "article-links.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css",
+        "journal-labels.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.webofscience.com/wos/woscc/advanced-search*",
+        "https://webofscience.clarivate.cn/wos/woscc/advanced-search*"
+      ],
+      "js": ["article-wos-page.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://scholar.google.com/scholar*",
+        "https://scholar.google.com/citations*",
+        "https://*.cnki.net/*",
+        "https://pubmed.ncbi.nlm.nih.gov/*",
+        "https://*.proquest.com/*",
+        "https://*.scopus.com/pages/*",
+        "https://*.scopus.com/record/*",
+        "https://*.scopus.com/sourceid/*",
+        "https://*.scopus.com/results*",
+        "https://semanticscholar.org/*",
+        "https://www.semanticscholar.org/*",
+        "https://ieeexplore.ieee.org/*",
+        "https://dblp.org/*",
+        "https://dblp.uni-trier.de/*",
+        "https://dblp2.uni-trier.de/*",
+        "https://dblp3.uni-trier.de/*",
+        "https://dblp4.uni-trier.de/*",
+        "https://dblp.dagstuhl.de/*",
+        "https://www.connectedpapers.com/main*",
+        "https://www.jstor.org/action/*Search*",
+        "https://www.jstor.org/stable/*"
+      ],
+      "js": [
+        "jcr-data.js",
+        "cnki-core.js",
+        "search-history.js",
+        "site-page.js",
+        "journal-preferences.js",
+        "journal-sources.js",
+        "journal-labels.js",
+        "scholar-history.js"
+      ],
+      "css": [
+        "journal-labels.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://link.springer.com/*",
+        "https://*.nature.com/*",
+        "https://pubs.acs.org/*",
+        "https://pubs.rsc.org/*",
+        "https://*.tandfonline.com/*",
+        "https://*.onlinelibrary.wiley.com/*",
+        "https://*.mdpi.com/*",
+        "https://iopscience.iop.org/*",
+        "https://journals.sagepub.com/*",
+        "https://sage.cnpereading.com/*",
+        "https://academic.oup.com/*",
+        "https://*.frontiersin.org/*",
+        "https://www.science.org/*",
+        "https://pubs.aip.org/*",
+        "https://journals.aps.org/*",
+        "https://*.cambridge.org/*",
+        "https://*.degruyter.com/*",
+        "https://*.degruyterbrill.com/*",
+        "https://journals.plos.org/*",
+        "https://www.cell.com/*",
+        "https://research.ebsco.com/*",
+        "https://discovery.ebsco.com/*",
+        "https://*.ebscohost.com/*",
+        "https://*.sciencedirect.com/*"
+      ],
+      "js": [
+        "jcr-data.js",
+        "site-page.js",
+        "journal-preferences.js",
+        "springer-references.js",
+        "journal-sources.js",
+        "journal-labels.js"
+      ],
+      "css": [
+        "journal-labels.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.tandfonline.com/doi/*"
+      ],
+      "js": [
+        "tandf-references.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://emerald.com/*",
+        "https://www.emerald.com/*"
+      ],
+      "js": [
+        "site-page.js",
+        "jcr-data.js",
+        "journal-preferences.js",
+        "journal-sources.js",
+        "journal-labels.js"
+      ],
+      "css": [
+        "journal-labels.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "site-page.js",
+        "article-links.js",
+        "doi-text-links.js",
+        "publisher-sci-hub.js",
+        "article-metadata.js",
+        "pdf-rename-model.js",
+        "pdf-rename-page.js"
+      ],
+      "css": [
+        "publisher-sci-hub.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://webofscience.clarivate.cn/wos/woscc/advanced-search*"
+      ],
+      "js": [
+        "wos-quick-search.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://scholar.google.com/scholar_labs/search*"
+      ],
+      "js": [
+        "scholar-labs-quick-search.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://pubmed.ncbi.nlm.nih.gov/*",
+        "https://*.proquest.com/*",
+        "https://*.scopus.com/pages/*",
+        "https://*.jstor.org/action/*Search*",
+        "https://*.cnki.net/kns8*",
+        "https://*.semanticscholar.org/*",
+        "https://dblp.org/search*",
+        "https://dblp.uni-trier.de/search*",
+        "https://dblp1.uni-trier.de/search*",
+        "https://dblp2.uni-trier.de/search*",
+        "https://dblp3.uni-trier.de/search*",
+        "https://dblp4.uni-trier.de/search*",
+        "https://dblp.dagstuhl.de/search*",
+        "https://*.connectedpapers.com/*"
+      ],
+      "js": [
+        "search-history.js",
+        "database-history.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.sciencedirect.com/search*",
+        "https://link.springer.com/search*",
+        "https://*.nature.com/search*",
+        "https://*.onlinelibrary.wiley.com/action/doSearch*",
+        "https://*.tandfonline.com/action/doSearch*",
+        "https://journals.sagepub.com/action/doSearch*",
+        "https://journals.sagepub.com/search*",
+        "https://ieeexplore.ieee.org/search/*",
+        "https://*.mdpi.com/search*",
+        "https://*.frontiersin.org/*",
+        "https://pubs.acs.org/action/doSearch*",
+        "https://*.science.org/action/doSearch*",
+        "https://*.emerald.com/insight/search*",
+        "https://*.emerald.com/search-results*",
+        "https://*.cambridge.org/core/search*",
+        "https://academic.oup.com/*search-results*",
+        "https://pubs.rsc.org/*/results*",
+        "https://pubs.rsc.org/*/Results*",
+        "https://iopscience.iop.org/nsearch*",
+        "https://pubs.aip.org/*search-results*",
+        "https://journals.aps.org/search*",
+        "https://*.degruyter.com/*search*",
+        "https://*.degruyterbrill.com/*search*",
+        "https://journals.plos.org/*/search*",
+        "https://*.cell.com/action/doSearch*"
+      ],
+      "js": [
+        "search-history.js",
+        "database-history.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "options_ui": {
+    "page": "setting.html",
+    "open_in_tab": true
+  }
+}

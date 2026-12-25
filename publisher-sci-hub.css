@@ -1,0 +1,95 @@
+.cc-article-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+  margin-block: 4px;
+}
+
+.cc-article-shortcuts--inline {
+  display: inline-flex;
+  max-inline-size: 100%;
+  margin-block: 0;
+  margin-inline-start: 6px;
+  vertical-align: baseline;
+}
+
+#save_article_form > .cc-article-shortcuts--inline {
+  margin-inline-start: 12px;
+}
+
+.cc-article-shortcuts > :is(a, button) {
+  color-scheme: light dark;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: 24px;
+  padding: 2px 8px;
+  border: 1px solid light-dark(#a9cedf, #53778c);
+  border-radius: 5px;
+  background: light-dark(#eff7fb, #203443);
+  /* Publisher mastheads can override link text independently of its surface. */
+  color: light-dark(#105b82, #b9e2f6) !important;
+  font: 600 12px/1.4 system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cc-article-shortcuts > :is(a, button):hover {
+  text-decoration: underline;
+}
+
+.cc-reference-wos {
+  cursor: pointer;
+}
+
+.cc-springer-reference-actions {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-block-start: 4px;
+}
+
+.cc-springer-reference-actions > .cc-article-shortcuts {
+  margin-block: 0;
+}
+
+.cc-springer-reference-actions > :is(.c-article-references__links, .c-reading-companion__reference-links) {
+  flex: 0 1 auto;
+  margin: 0;
+}
+
+.cc-springer-reference-actions > .c-reading-companion__reference-links > a:first-child {
+  margin-inline-start: 0;
+}
+
+a.cc-doi-text {
+  color: inherit !important;
+  text-decoration: underline !important;
+  text-underline-offset: .14em;
+  overflow-wrap: anywhere;
+}
+
+a.cc-doi-text:hover {
+  text-decoration-thickness: 2px;
+}
+
+.cc-article-shortcuts > :is(a, button):focus-visible,
+a.cc-doi-text:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .cc-article-shortcuts > :is(a, button), a.cc-doi-text {
+    color: LinkText !important;
+  }
+}
+
+@media print {
+  [data-cc-springer-reference] { display: none; }
+}
